@@ -1,0 +1,64 @@
+{
+  "spec_version": 1,
+  "id": "demo-read-chapter",
+  "revision": 1,
+  "synthetic": true,
+  "enabled": false,
+  "execution": "manual_preview",
+  "description": "Review a chapter of a fictional handbook",
+  "trigger": {
+    "kind": "once",
+    "timezone": "Etc/UTC",
+    "due_at": "2032-05-01T10:00:00Z",
+    "expires_at": "2032-05-01T11:00:00Z",
+    "occurrence_id": "demo-read-chapter:r1:2032-05-01T10:00:00Z"
+  },
+  "output": {
+    "kind": "local_preview_only",
+    "text": "Demo reminder: review the sample chapter."
+  },
+  "cases": [
+    {
+      "name": "before_due",
+      "clock": "2032-05-01T09:30:00Z",
+      "previous_result": "not_recorded",
+      "cancelled": false,
+      "expected": "not_due"
+    },
+    {
+      "name": "during_validity",
+      "clock": "2032-05-01T10:15:00Z",
+      "previous_result": "not_recorded",
+      "cancelled": false,
+      "expected": "previewed"
+    },
+    {
+      "name": "repeat_occurrence",
+      "clock": "2032-05-01T10:16:00Z",
+      "previous_result": "previewed",
+      "cancelled": false,
+      "expected": "already_previewed"
+    },
+    {
+      "name": "at_expiry",
+      "clock": "2032-05-01T11:00:00Z",
+      "previous_result": "not_recorded",
+      "cancelled": false,
+      "expected": "expired"
+    },
+    {
+      "name": "cancelled",
+      "clock": "2032-05-01T10:15:00Z",
+      "previous_result": "not_recorded",
+      "cancelled": true,
+      "expected": "blocked"
+    },
+    {
+      "name": "unavailable_state",
+      "clock": "2032-05-01T10:15:00Z",
+      "previous_result": "unknown",
+      "cancelled": false,
+      "expected": "unknown"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "spec_version": 1,
+  "id": "demo-preview-quality-review",
+  "revision": 1,
+  "synthetic": true,
+  "enabled": false,
+  "execution": "manual_preview",
+  "description": "Compare fictional review evidence with the required criteria",
+  "artifact": {
+    "id": "example-handbook",
+    "revision": "r3"
+  },
+  "required_checks": [
+    {
+      "id": "structure",
+      "description": "All expected section headings are present"
+    },
+    {
+      "id": "links",
+      "description": "All internal synthetic cross-references resolve"
+    }
+  ],
+  "output": {
+    "kind": "local_preview_only",
+    "outcomes": [
+      "PASS",
+      "FAIL",
+      "INCOMPLETE"
+    ]
+  },
+  "cases": [
+    {
+      "name": "complete",
+      "evidence": [
+        {
+          "check_id": "structure",
+          "artifact_revision": "r3",
+          "result": "pass",
+          "evidence_ref": "mock-observation-01"
+        },
+        {
+          "check_id": "links",
+          "artifact_revision": "r3",
+          "result": "pass",
+          "evidence_ref": "mock-observation-02"
+        }
+      ],
+      "expected": "PASS"
+    },
+    {
+      "name": "required_failure",
+      "evidence": [
+        {
+          "check_id": "structure",
+          "artifact_revision": "r3",
+          "result": "pass",
+          "evidence_ref": "mock-observation-03"
+        },
+        {
+          "check_id": "links",
+          "artifact_revision": "r3",
+          "result": "fail",
+          "evidence_ref": "mock-observation-04"
+        }
+      ],
+      "expected": "FAIL"
+    },
+    {
+      "name": "missing",
+      "evidence": [
+        {
+          "check_id": "structure",
+          "artifact_revision": "r3",
+          "result": "pass",
+          "evidence_ref": "mock-observation-05"
+        }
+      ],
+      "expected": "INCOMPLETE"
+    },
+    {
+      "name": "stale",
+      "evidence": [
+        {
+          "check_id": "structure",
+          "artifact_revision": "r3",
+          "result": "pass",
+          "evidence_ref": "mock-observation-06"
+        },
+        {
+          "check_id": "links",
+          "artifact_revision": "r2",
+          "result": "pass",
+          "evidence_ref": "mock-observation-07"
+        }
+      ],
+      "expected": "INCOMPLETE"
+    },
+    {
+      "name": "uncertain",
+      "evidence": [
+        {
+          "check_id": "structure",
+          "artifact_revision": "r3",
+          "result": "pass",
+          "evidence_ref": "mock-observation-08"
+        },
+        {
+          "check_id": "links",
+          "artifact_revision": "r3",
+          "result": "unknown",
+          "evidence_ref": "mock-observation-09"
+        }
+      ],
+      "expected": "INCOMPLETE"
+    }
+  ]
+}
