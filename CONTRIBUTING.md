@@ -24,7 +24,7 @@ Changes to privacy controls, authentication, connector permissions, data retenti
 
 ## Review a publication candidate
 
-The release checker takes a separate, deliberately staged text-only candidate directory and an explicit file allowlist. The allowlist is UTF-8, one relative POSIX file path per non-comment line, with no globbing. It may be kept outside the candidate tree; if included inside, it must itself be named in the list. Review any list changes as publication changes.
+The release checker takes a separate, deliberately staged text candidate directory (including the three specifically allowlisted static SVG illustrations) and an explicit file allowlist. The allowlist is UTF-8, one relative POSIX file path per non-comment line, with no globbing. It may be kept outside the candidate tree; if included inside, it must itself be named in the list. Review any list changes as publication changes.
 
 Do not point the checker at a live working database or an entire real-user workspace. Do not auto-generate the allowlist from whichever files happen to exist. First review the list and stage only the intended files from clean public sources into a fresh directory; no Git metadata, build caches, database exports, archives, or logs.
 
@@ -36,7 +36,7 @@ python -B -m dotkit.release_check --root <candidate-directory> --allowlist <revi
 
 A successful run prints a JSON manifest with SHA-256 hashes of the reviewed files. Save it outside the candidate tree if needed. A failing run prints error categories (not contents or suspect filenames) and exits nonzero. Diagnose the indicated category locally and update the code or candidate only after review. Do not weaken the gate just to silence an unexplained finding.
 
-After the checker succeeds, separately inspect the source history, final packaged contents, asset provenance, licensing, and any documentation claims. Review any extra material not handled by this text-only checker separately; never include it in a candidate marked as passing this check. Do not upload if the exact bytes that passed cannot be identified. Revoke exposed credentials immediately if an actual secret was ever shared, even if a later commit removes it.
+After the checker succeeds, separately inspect the source history, final packaged contents, asset provenance, licensing, and any documentation claims. Review any extra material not handled by this bounded checker separately; never include it in a candidate marked as passing this check. Do not upload if the exact bytes that passed cannot be identified. Revoke exposed credentials immediately if an actual secret was ever shared, even if a later commit removes it.
 
 Use [SECURITY.md](SECURITY.md) for private reporting of security issues; ordinary bug reports and improvement ideas may go through the public issue tracker.
 

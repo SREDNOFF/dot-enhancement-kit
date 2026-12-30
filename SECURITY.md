@@ -36,7 +36,7 @@ The latest released version is the review target. Until the first stable release
 
 ## Publication gate
 
-Run the offline tests and the release checker described in [CONTRIBUTING.md](CONTRIBUTING.md). The checker verifies a text-only candidate tree against a reviewed allowlist, screens for selected suspicious indicators, and emits hashes only when that gate succeeds. It is **not** a comprehensive secret, PII, license, Git history or vulnerability scanner. It neither proves anonymity nor validates runtime security.
+Run the offline tests and the release checker described in [CONTRIBUTING.md](CONTRIBUTING.md). The checker verifies a deliberately staged text candidate tree (including the three specifically allowlisted static SVG illustrations) against a reviewed allowlist, screens for selected suspicious indicators, and emits hashes only when that gate succeeds. It is **not** a comprehensive secret, PII, license, Git history or vulnerability scanner. The three original SVG assets are constrained to a small static XML subset with local gradient references and no active or external content. This is not a general SVG sanitizer. The checker neither proves anonymity nor validates runtime security.
 
 Also review the actual release files, any generated assets, commit ancestry, licenses, and the final documentation. Keep cloud integration examples clearly labeled until separately verified in a disposable, approved environment. Do not publish when real data, inaccessible content, unresolved permission/cost behavior, or unverified rights remain.
 

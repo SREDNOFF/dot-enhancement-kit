@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
+  <title id="title">Dot Enhancement Kit</title>
+  <desc id="description">An independent reference toolkit. A dark technical illustration connects a journal, an evidence check and a verified local outcome.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08131F"/>
+      <stop offset="1" stop-color="#102936"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="76%" cy="47%" r="53%">
+      <stop offset="0" stop-color="#13534F" stop-opacity=".48"/>
+      <stop offset=".65" stop-color="#0B2C36" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#07141F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#143544" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#071923" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#96F7D9"/>
+      <stop offset="1" stop-color="#28C8AB"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="1278" height="638" rx="30" fill="url(#background)" stroke="#30505B" stroke-width="2"/>
+  <g>
+    <rect x="2" y="2" width="1276" height="636" rx="29" fill="url(#aura)"/>
+    <path d="M725 2L502 638M806 2L583 638M983 2L760 638M1159 2L936 638"
+          fill="none" stroke="#75D7BC" stroke-opacity=".07"/>
+
+    <!-- Editorial typography. -->
+    <g font-family="Arial, Helvetica, sans-serif">
+      <rect x="76" y="74" width="34" height="4" rx="2" fill="#43E4C0"/>
+      <text x="123" y="85" fill="#A4CECA" font-size="16" font-weight="700" letter-spacing="3.1">INDEPENDENT REFERENCE KIT</text>
+      <text x="68" y="215" fill="#F2F9F8" font-size="128" font-weight="800" letter-spacing="-7">Dot<tspan fill="#43E4C0">.</tspan></text>
+      <text x="73" y="300" fill="#F2F9F8" font-size="65" font-weight="700" letter-spacing="-2.6">Enhancement Kit</text>
+      <rect x="76" y="337" width="548" height="1" fill="#477076" opacity=".58"/>
+      <text x="76" y="386" font-size="27" fill="#B4F1E2" font-weight="500">Remember decisions.</text>
+      <text x="76" y="425" font-size="27" fill="#B4F1E2" font-weight="500">Verify outcomes.</text>
+    </g>
+
+    <!-- Three inspectable stages, not partner logos. -->
+    <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" letter-spacing=".1">
+      <rect x="76" y="502" width="145" height="42" rx="12" fill="#112D39" stroke="#2E615F"/>
+      <circle cx="97" cy="523" r="4" fill="#43E4C0"/>
+      <text x="111" y="529" fill="#D6F8EE">Journal</text>
+      <rect x="231" y="502" width="155" height="42" rx="12" fill="#112D39" stroke="#2E615F"/>
+      <circle cx="252" cy="523" r="4" fill="#43E4C0"/>
+      <text x="266" y="529" fill="#D6F8EE">Evidence</text>
+      <rect x="396" y="502" width="156" height="42" rx="12" fill="#112D39" stroke="#2E615F"/>
+      <circle cx="417" cy="523" r="4" fill="#43E4C0"/>
+      <text x="431" y="529" fill="#D6F8EE">Receipts</text>
+    </g>
+
+    <!-- Technical panel: a fictional three-stage system. -->
+    <rect x="680" y="48" width="552" height="544" rx="24" fill="url(#panel)" stroke="#44676D"/>
+    <path d="M704 100V568 M728 100V568 M752 100V568 M776 100V568 M800 100V568 M824 100V568 M848 100V568 M872 100V568 M896 100V568 M920 100V568 M944 100V568 M968 100V568 M992 100V568 M1016 100V568 M1040 100V568 M1064 100V568 M1088 100V568 M1112 100V568 M1136 100V568 M1160 100V568 M1184 100V568 M1208 100V568 M704 112H1208 M704 136H1208 M704 160H1208 M704 184H1208 M704 208H1208 M704 232H1208 M704 256H1208 M704 280H1208 M704 304H1208 M704 328H1208 M704 352H1208 M704 376H1208 M704 400H1208 M704 424H1208 M704 448H1208 M704 472H1208 M704 496H1208 M704 520H1208 M704 544H1208 M704 568H1208" fill="none" stroke="#90E9D1" stroke-opacity=".065"/>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2">
+      <circle cx="711" cy="80" r="3" fill="#43E4C0"/>
+      <circle cx="725" cy="80" r="3" fill="#43E4C0" opacity=".52"/>
+      <circle cx="739" cy="80" r="3" fill="#43E4C0" opacity=".24"/>
+      <text x="756" y="85" fill="#9FC5C1">LOCAL CORE</text>
+      <text x="1204" y="85" text-anchor="end" fill="#7EACA8">01—03</text>
+    </g>
+
+    <!-- Quiet orbital geometry and an original connector map. -->
+    <circle cx="955" cy="320" r="196" fill="none" stroke="#7DCCBC" stroke-opacity=".15"/>
+    <circle cx="955" cy="320" r="173" fill="none" stroke="#85DFC7" stroke-opacity=".22" stroke-dasharray="2 10"/>
+    <circle cx="955" cy="320" r="126" fill="none" stroke="#6CD8C2" stroke-opacity=".26"/>
+    <path d="M955 110V133M955 506V529M745 320H769M1141 320H1166" stroke="#61BBAD" stroke-width="1.5" stroke-opacity=".52"/>
+    <path d="M812 177H843Q852 177 852 187V237Q852 249 864 249H884"
+          fill="none" stroke="#559E98" stroke-width="7" stroke-opacity=".16" stroke-linecap="round"/>
+    <path d="M812 177H843Q852 177 852 187V237Q852 249 864 249H884"
+          fill="none" stroke="#6EE2C2" stroke-width="2" stroke-linecap="round"/>
+    <path d="M1026 249H1046Q1058 249 1058 237V187Q1058 177 1068 177H1098"
+          fill="none" stroke="#559E98" stroke-width="7" stroke-opacity=".16" stroke-linecap="round"/>
+    <path d="M1026 249H1046Q1058 249 1058 237V187Q1058 177 1068 177H1098"
+          fill="none" stroke="#6EE2C2" stroke-width="2" stroke-linecap="round"/>
+    <path d="M955 403V478" fill="none" stroke="#559E98" stroke-width="8" stroke-opacity=".16" stroke-linecap="round"/>
+    <path d="M955 403V478" fill="none" stroke="#6EE2C2" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#89F5CF" stroke="#0A1D28" stroke-width="2">
+      <circle cx="852" cy="211" r="5"/>
+      <circle cx="1058" cy="211" r="5"/>
+      <circle cx="955" cy="446" r="5"/>
+    </g>
+
+    <!-- Journal: a hand-drawn style document glyph. -->
+    <g>
+      <rect x="731" y="128" width="104" height="104" rx="20" fill="#071C27" stroke="#4F918A"/>
+      <rect x="737" y="134" width="92" height="92" rx="16" fill="none" stroke="#214D55"/>
+      <g fill="none" stroke="#B4F1E2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M764 154H799L807 162V203H764Z"/>
+        <path d="M799 154V164H807M775 177H795M775 188H795"/>
+      </g>
+      <circle cx="819" cy="215" r="5" fill="#43E4C0"/>
+      <text x="783" y="253" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" fill="#C5E7E1" font-size="15" font-weight="700">01 · Journal</text>
+    </g>
+
+    <!-- Evidence: a loupe over a line of source text. -->
+    <g>
+      <rect x="1075" y="128" width="104" height="104" rx="20" fill="#071C27" stroke="#4F918A"/>
+      <rect x="1081" y="134" width="92" height="92" rx="16" fill="none" stroke="#214D55"/>
+      <g fill="none" stroke="#B4F1E2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="1122" cy="174" r="16"/>
+        <path d="M1134 186L1147 199M1114 174H1130M1117 166V182"/>
+      </g>
+      <circle cx="1091" cy="215" r="5" fill="#43E4C0"/>
+      <text x="1127" y="253" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" fill="#C5E7E1" font-size="15" font-weight="700">02 · Evidence</text>
+    </g>
+
+    <!-- Independent abstract core; not a product logo. -->
+    <g>
+      <circle cx="955" cy="320" r="97" fill="#0B2530" stroke="#4C9F94" stroke-opacity=".55"/>
+      <circle cx="955" cy="320" r="84" fill="#0B2030" stroke="#78E0C1" stroke-width="1.8"/>
+      <circle cx="955" cy="320" r="60" fill="none" stroke="#49C1B0" stroke-width="2" stroke-dasharray="7 7" opacity=".77"/>
+      <circle cx="955" cy="320" r="42" fill="#1B514F" stroke="#80F0CD" stroke-width="2"/>
+      <circle cx="955" cy="320" r="23" fill="url(#pulse)"/>
+      <circle cx="955" cy="320" r="8" fill="#E5FFF8" opacity=".9"/>
+      <path d="M955 218V229M955 411V422M853 320H864M1046 320H1057" stroke="#86F1CC" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- The final, local-only receipt. -->
+    <g>
+      <rect x="903" y="469" width="104" height="91" rx="20" fill="#071C27" stroke="#4F918A"/>
+      <rect x="909" y="475" width="92" height="79" rx="16" fill="none" stroke="#214D55"/>
+      <g fill="none" stroke="#B4F1E2" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M934 491H976V539L969 535L962 539L955 535L948 539L941 535L934 539Z"/>
+        <path d="M944 513L952 521L967 505" stroke="#43E4C0" stroke-width="4"/>
+      </g>
+      <text x="955" y="580" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" fill="#C5E7E1" font-size="15" font-weight="700">03 · Receipt</text>
+    </g>
+
+    <!-- Instrument corner marks. -->
+    <path d="M700 110V100H710M1202 100H1212V110M700 562V572H710M1202 572H1212V562"
+          fill="none" stroke="#9EEEDB" stroke-opacity=".44" stroke-width="1.4"/>
+    <circle cx="1186" cy="320" r="2" fill="#7ED7C6" opacity=".52"/>
+    <circle cx="725" cy="320" r="2" fill="#7ED7C6" opacity=".52"/>
+    <path d="M76 592H552" stroke="#45716F" stroke-width="1" stroke-opacity=".33"/>
+    <path d="M76 592H164" stroke="#43E4C0" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

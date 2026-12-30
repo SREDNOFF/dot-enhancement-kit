@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1440 900" role="img" aria-labelledby="demo-title demo-desc">
+  <title id="demo-title">Dot Enhancement Kit: the offline demo</title>
+  <desc id="demo-desc">Two synthetic local checks. A project meeting moves from Tuesday, revision 1, to Thursday, revision 2, with a source pointer. Replaying revision 1 changes nothing and the deleted scratch note is no longer searchable. A simulated action remains unknown after replay and local reconciliation confirms one effect. No live integrations were tested.</desc>
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07141F" />
+      <stop offset="1" stop-color="#07141F" />
+    </linearGradient>
+    <linearGradient id="current" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11383d" />
+      <stop offset="1" stop-color="#102832" />
+    </linearGradient>
+    <linearGradient id="effect" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#193642" />
+      <stop offset="1" stop-color="#152b37" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1440" height="900" rx="25" fill="url(#canvas)" />
+  <path d="M40 40V860 M80 40V860 M120 40V860 M160 40V860 M200 40V860 M240 40V860 M280 40V860 M320 40V860 M360 40V860 M400 40V860 M440 40V860 M480 40V860 M520 40V860 M560 40V860 M600 40V860 M640 40V860 M680 40V860 M720 40V860 M760 40V860 M800 40V860 M840 40V860 M880 40V860 M920 40V860 M960 40V860 M1000 40V860 M1040 40V860 M1080 40V860 M1120 40V860 M1160 40V860 M1200 40V860 M1240 40V860 M1280 40V860 M1320 40V860 M1360 40V860 M1400 40V860 M40 40H1400 M40 80H1400 M40 120H1400 M40 160H1400 M40 200H1400 M40 240H1400 M40 280H1400 M40 320H1400 M40 360H1400 M40 400H1400 M40 440H1400 M40 480H1400 M40 520H1400 M40 560H1400 M40 600H1400 M40 640H1400 M40 680H1400 M40 720H1400 M40 760H1400 M40 800H1400 M40 840H1400 M40 880H1400" stroke="#afc5da" stroke-width="1" stroke-opacity=".055" fill="none" />
+  <path d="M0 25Q0 0 25 0H1415Q1440 0 1440 25" fill="none" stroke="#25445b" stroke-width="2" />
+  <g transform="translate(52 43)">
+    <rect x="0" y="0" width="38" height="38" rx="10" fill="#1c4147" stroke="#68dabd" stroke-width="1.5" />
+    <circle cx="19" cy="19" r="8" fill="#74e3c2" />
+    <path d="M19 3V10M19 28V35M3 19H10M28 19H35" fill="none" stroke="#74e3c2" stroke-width="1.7" stroke-linecap="round" />
+    <text x="52" y="27" font-family="Arial, Helvetica, sans-serif" fill="#9cb4c9" font-size="17" font-weight="700" letter-spacing="2">DOT ENHANCEMENT KIT / OFFLINE DEMO</text>
+  </g>
+  <g transform="translate(1088 43)">
+    <rect width="300" height="38" rx="19" fill="#172a3d" stroke="#31485a" />
+    <circle cx="23" cy="19" r="5" fill="#43E4C0" />
+    <text x="40" y="26" font-size="17" font-weight="650" fill="#cfe0eb" font-family="Arial, Helvetica, sans-serif">SYNTHETIC · NO NETWORK</text>
+  </g>
+  <text x="52" y="136" font-size="46" font-weight="740" letter-spacing="-1.6" font-family="Arial, Helvetica, sans-serif" fill="#EAF7F5">One demo. Two verifiable behaviors.</text>
+  <text x="54" y="173" font-family="Arial, Helvetica, sans-serif" fill="#B4F1E2" font-size="22">What changed? What actually happened? Make both inspectable.</text>
+  <rect x="52" y="204" width="654" height="594" rx="23" fill="#0D2532" stroke="#28465a" stroke-width="1.5" />
+  <rect x="734" y="204" width="654" height="594" rx="23" fill="#0D2532" stroke="#28465a" stroke-width="1.5" />
+  <path d="M52 248V227Q52 204 75 204H683Q706 204 706 227V248" fill="none" stroke="#5bd5b3" stroke-width="2" stroke-opacity=".72" />
+  <path d="M734 248V227Q734 204 757 204H1365Q1388 204 1388 227V248" fill="none" stroke="#a998fa" stroke-width="2" stroke-opacity=".72" />
+  <rect x="80" y="232" width="45" height="33" rx="8" fill="#163f43" />
+  <text x="102.5" y="254" text-anchor="middle" font-size="19" font-weight="700" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#43E4C0">01</text>
+  <text x="139" y="257" font-family="Arial, Helvetica, sans-serif" fill="#EAF7F5" font-size="30" font-weight="700">Remember the current decision</text>
+  <text x="81" y="292" font-family="Arial, Helvetica, sans-serif" fill="#a9bdd0" font-size="18">Explicit revisions, not the closest match.</text>
+  <rect x="80" y="316" width="598" height="87" rx="14" fill="#152b3e" stroke="#334b5f" />
+  <rect x="96" y="332" width="77" height="30" rx="7" fill="#253d4e" />
+  <text x="134.5" y="353" text-anchor="middle" font-size="17" font-weight="700" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#90a6bb">REV 1</text>
+  <text x="190" y="351" font-family="Arial, Helvetica, sans-serif" fill="#a9bdd0" font-size="18">Project meeting</text>
+  <text x="190" y="383" font-family="Arial, Helvetica, sans-serif" fill="#90a6bb" font-size="22" font-weight="600">Tuesday</text>
+  <rect x="477" y="346" width="185" height="29" rx="14.5" fill="#263a4b" />
+  <text x="569.5" y="366" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" fill="#90a6bb" font-size="17" font-weight="700" letter-spacing="1">SUPERSEDED</text>
+  <path d="M379 405V421" stroke="#78a6b1" stroke-width="2.3" fill="none" />
+  <path d="M372 421L386 421L379 432Z" fill="#78a6b1" />
+  <rect x="80" y="441" width="598" height="124" rx="14" fill="url(#current)" stroke="#66d6ba" stroke-width="1.6" />
+  <rect x="96" y="456" width="77" height="30" rx="7" fill="#1a5b56" />
+  <text x="134.5" y="477" text-anchor="middle" font-size="17" font-weight="700" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#43E4C0">REV 2</text>
+  <text x="190" y="475" font-family="Arial, Helvetica, sans-serif" fill="#a9bdd0" font-size="18">Project meeting moved to</text>
+  <text x="190" y="514" font-size="35" font-weight="720" font-family="Arial, Helvetica, sans-serif" fill="#f9fbfd">Thursday</text>
+  <circle cx="631" cy="476" r="15" fill="#65dcb9" />
+  <path d="M624 476L629 481L638 470" fill="none" stroke="#0d2f35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="96" y="529" width="566" height="25" rx="6" fill="#0e2930" />
+  <text x="110" y="547" font-size="17" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#43E4C0">source: fixture:meeting/revision-2</text>
+  <rect x="80" y="586" width="598" height="75" rx="13" fill="#152839" stroke="#2d4356" />
+  <circle cx="111" cy="623.5" r="15" fill="#3a3b30" stroke="#d7b76b" />
+  <path d="M103 623.5H119" stroke="#ffd58a" stroke-width="2.2" stroke-linecap="round" />
+  <text x="139" y="617" font-family="Arial, Helvetica, sans-serif" fill="#EAF7F5" font-size="22" font-weight="600">Replay revision 1</text>
+  <text x="139" y="641" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#a9bdd0" font-size="18">state changed: false</text>
+  <text x="659" y="626" text-anchor="end" font-family="Arial, Helvetica, sans-serif" fill="#ffcf80" font-size="17" font-weight="700" letter-spacing="1">IGNORED</text>
+  <rect x="80" y="675" width="598" height="88" rx="13" fill="#152839" stroke="#2d4356" />
+  <circle cx="110" cy="712" r="15" fill="#193e3e" stroke="#5dc2a9" />
+  <path d="M103 712L108 717L117 707" fill="none" stroke="#71e1c2" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="139" y="704" font-family="Arial, Helvetica, sans-serif" fill="#EAF7F5" font-size="22" font-weight="600">Delete synthetic scratch note</text>
+  <text x="139" y="730" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#a9bdd0" font-size="18">searchable: false</text>
+  <text x="659" y="718" text-anchor="end" font-family="Arial, Helvetica, sans-serif" fill="#43E4C0" font-size="17" font-weight="700" letter-spacing="1">NO RESULT</text>
+  <rect x="762" y="232" width="45" height="33" rx="8" fill="#332d51" />
+  <text x="784.5" y="254" text-anchor="middle" font-size="19" font-weight="700" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#c4b8ff">02</text>
+  <text x="821" y="257" font-family="Arial, Helvetica, sans-serif" fill="#EAF7F5" font-size="30" font-weight="700">Verify the outcome</text>
+  <text x="763" y="292" font-family="Arial, Helvetica, sans-serif" fill="#a9bdd0" font-size="18">Local receipt simulation, not external delivery.</text>
+  <g transform="translate(762 316)">
+    <rect width="182" height="139" rx="14" fill="#172a3b" stroke="#394c5d" />
+    <text x="15" y="26" font-family="Arial, Helvetica, sans-serif" fill="#90a6bb" font-size="17" font-weight="700" letter-spacing="1">01 / ATTEMPT</text>
+    <circle cx="91" cy="66" r="17" fill="#443d31" stroke="#d9b479" />
+    <text x="91" y="74" text-anchor="middle" font-size="24" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#ffcf80">?</text>
+    <text x="91" y="105" text-anchor="middle" font-size="21" font-weight="700" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#ffcf80">UNKNOWN</text>
+    <text x="91" y="126" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#a9bdd0">No receipt</text>
+  </g>
+  <path d="M947 385H957" stroke="#6d8da5" stroke-width="2" />
+  <path d="M957 379L967 385L957 391Z" fill="#6d8da5" />
+  <g transform="translate(970 316)">
+    <rect width="182" height="139" rx="14" fill="#172a3b" stroke="#394c5d" />
+    <text x="15" y="26" font-family="Arial, Helvetica, sans-serif" fill="#90a6bb" font-size="17" font-weight="700" letter-spacing="1">02 / REPLAY</text>
+    <circle cx="91" cy="66" r="17" fill="#443d31" stroke="#d9b479" />
+    <text x="91" y="74" text-anchor="middle" font-size="24" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#ffcf80">?</text>
+    <text x="91" y="105" text-anchor="middle" font-size="21" font-weight="700" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#ffcf80">UNKNOWN</text>
+    <text x="91" y="126" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#a9bdd0">Same effect</text>
+  </g>
+  <path d="M1155 385H1165" stroke="#6d8da5" stroke-width="2" />
+  <path d="M1165 379L1175 385L1165 391Z" fill="#6d8da5" />
+  <g transform="translate(1178 316)">
+    <rect width="182" height="139" rx="14" fill="#15383b" stroke="#5cbba8" />
+    <text x="15" y="26" font-family="Arial, Helvetica, sans-serif" fill="#43E4C0" font-size="17" font-weight="700" letter-spacing="1">03 / RECONCILE</text>
+    <circle cx="91" cy="66" r="17" fill="#65dcb9" />
+    <path d="M83 66L89 72L99 59" fill="none" stroke="#0c3134" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="91" y="105" text-anchor="middle" font-size="20" font-weight="700" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#43E4C0">CONFIRMED</text>
+    <text x="91" y="126" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#a9bdd0">Local receipt</text>
+  </g>
+  <rect x="762" y="480" width="598" height="177" rx="16" fill="url(#effect)" stroke="#477e81" />
+  <circle cx="852" cy="568.5" r="58" fill="#152d36" stroke="#64dbbb" stroke-width="2.5" />
+  <path d="M816 568.5A36 36 0 0 1 852 532.5" stroke="#75e4c4" stroke-width="3" stroke-linecap="round" fill="none" />
+  <text x="852" y="588" text-anchor="middle" font-size="65" font-weight="740" font-family="Arial, Helvetica, sans-serif" fill="#43E4C0">1</text>
+  <text x="931" y="522" font-family="Arial, Helvetica, sans-serif" fill="#43E4C0" font-size="17" font-weight="700" letter-spacing="1">LOCAL EFFECT COUNT</text>
+  <text x="931" y="556" font-size="30" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#EAF7F5">No duplicate on replay.</text>
+  <text x="931" y="588" font-family="Arial, Helvetica, sans-serif" fill="#a9bdd0" font-size="18">Explicit reconciliation,</text>
+  <text x="931" y="611" font-family="Arial, Helvetica, sans-serif" fill="#a9bdd0" font-size="18">not an assumed success.</text>
+  <text x="931" y="638" font-size="17" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#43E4C0">local_effect_count: 1</text>
+  <rect x="762" y="675" width="598" height="88" rx="13" fill="#152839" stroke="#2d4356" />
+  <rect x="778" y="694" width="28" height="32" rx="5" fill="none" stroke="#b2a7f6" stroke-width="1.8" />
+  <path d="M785 702H799M785 708H799M785 714H795" stroke="#b2a7f6" stroke-width="1.8" stroke-linecap="round" />
+  <text x="821" y="704" font-family="Arial, Helvetica, sans-serif" fill="#EAF7F5" font-size="22" font-weight="600">Local database only</text>
+  <text x="821" y="730" font-family="Arial, Helvetica, sans-serif" fill="#a9bdd0" font-size="18">No exactly-once claim for real services.</text>
+  <path d="M52 823H1388" stroke="#294358" stroke-width="1.3" />
+  <g transform="translate(52 846)">
+    <rect width="30" height="28" rx="7" fill="#18384a" stroke="#406177" />
+    <path d="M8 9L13 14L8 19M17 19H22" stroke="#9bdbcd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="43" y="21" font-size="18" fill="#c8dce8" font-family="Consolas, Liberation Mono, Courier New, monospace">python -m dotkit demo --offline</text>
+  </g>
+  <text x="1388" y="867" text-anchor="end" font-size="16" font-family="Arial, Helvetica, sans-serif" fill="#9cb4c9" font-weight="700" letter-spacing="2">SQLITE + FTS5 · NO LIVE INTEGRATIONS TESTED</text>
+</svg>

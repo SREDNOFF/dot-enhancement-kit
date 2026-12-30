@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="782" viewBox="0 0 1440 880" role="img" aria-labelledby="title desc">
+  <title id="title">Dot Enhancement Kit — local core and optional cloud design</title>
+  <desc id="desc">The shipped offline demo reads fictional journal revisions with MemoryStore and SQLite FTS5, returning the current decision and its provenance. ReceiptStore records a simulated effect once; an unknown outcome is not repeated and can be reconciled locally. A separate dashed section describes an optional manually configured Google Sheets and Cloudflare reference architecture. No live adapters or real external actions are implemented.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1440" y2="880" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#07141F"/>
+      <stop offset="0.57" stop-color="#0B1E2A"/>
+      <stop offset="1" stop-color="#07141F"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#43E4C0"/>
+      <stop offset="1" stop-color="#7DC4D7"/>
+    </linearGradient>
+    <linearGradient id="coreFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D2532"/>
+      <stop offset="1" stop-color="#133443"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.86" cy="0.04" r="0.73">
+      <stop offset="0" stop-color="#23465A" stop-opacity=".41"/>
+      <stop offset="1" stop-color="#07141F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="880" rx="25" fill="url(#background)"/>
+  <rect x="0" y="0" width="1440" height="880" rx="25" fill="url(#glow)"/>
+  <path d="M36 29H1404" stroke="#2e3850" stroke-width="1"/>
+  <path d="M36 29H384" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Static, self-contained diagram. No scripts, external fonts or images. -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#EAF7F5">
+    <g transform="translate(64 61)">
+      <rect x="0" y="0" width="52" height="52" rx="14" fill="#192b3c" stroke="#3f7f84"/>
+      <g fill="none" stroke="#43E4C0" stroke-width="2.6" stroke-linecap="round">
+        <rect x="15" y="15" width="9" height="9" rx="2.5"/>
+        <rect x="29" y="15" width="9" height="9" rx="2.5"/>
+        <rect x="15" y="29" width="9" height="9" rx="2.5"/>
+        <path d="M30 33l3 3 6-7"/>
+      </g>
+      <text x="70" y="40" font-size="42" font-weight="700" letter-spacing="-1.6">Dot Enhancement Kit</text>
+    </g>
+    <text x="65" y="142" fill="#B4D3D7" font-size="20" font-weight="400">Remember the current decision. Verify the outcome.</text>
+    <g transform="translate(1038 71)">
+      <rect x="0" y="0" width="338" height="39" rx="19.5" fill="#162c35" stroke="#39605f"/>
+      <circle cx="20" cy="19.5" r="4.7" fill="#43E4C0"/>
+      <text x="34" y="25" fill="#B4F1E2" font-size="15" font-weight="600" letter-spacing=".7">v0.1  /  LOCAL REFERENCE KIT</text>
+    </g>
+
+    <!-- 01: the implemented offline demo -->
+    <rect x="48" y="179" width="1344" height="407" rx="20" fill="#0D2532" stroke="#3f6670" stroke-width="1.4"/>
+    <rect x="48" y="179" width="6" height="407" rx="3" fill="url(#accent)"/>
+    <g transform="translate(76 202)">
+      <rect width="42" height="31" rx="9" fill="#23504e"/>
+      <text x="21" y="21" text-anchor="middle" fill="#B4F1E2" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="700">01</text>
+      <text x="57" y="23" font-size="25" font-weight="700">Implemented offline core</text>
+      <text x="577" y="22" fill="#A6BFCC" font-size="15" font-weight="500">Python standard library  •  local SQLite  •  no network</text>
+    </g>
+    <path d="M76 246H1364" fill="none" stroke="#304355"/>
+
+    <g font-size="15" font-weight="700" letter-spacing="1.6" fill="#A1B8C5">
+      <text x="76" y="273">SYNTHETIC INPUT</text>
+      <text x="486" y="273" fill="#43E4C0">LOCAL IMPLEMENTATION</text>
+      <text x="1020" y="273">REPRODUCIBLE EVIDENCE</text>
+    </g>
+
+    <!-- lane 1: current decision -->
+    <rect x="76" y="289" width="320" height="116" rx="14" fill="#142B39" stroke="#34445a"/>
+    <rect x="486" y="289" width="444" height="116" rx="14" fill="url(#coreFill)" stroke="#426e72"/>
+    <rect x="1020" y="289" width="344" height="116" rx="14" fill="#143A3B" stroke="#41605f"/>
+    <path d="M413 347H466 M458 340l8 7-8 7" fill="none" stroke="#43E4C0" stroke-width="2" stroke-linecap="round"/>
+    <path d="M947 347H1000 M992 340l8 7-8 7" fill="none" stroke="#43E4C0" stroke-width="2" stroke-linecap="round"/>
+
+    <g transform="translate(95 307)">
+      <rect width="38" height="38" rx="10" fill="#263a50"/>
+      <g transform="translate(9 8)" fill="none" stroke="#a4bedc" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 0H14L20 6V22H3ZM14 0V6H20M7 10H16M7 14H16M7 18H13"/>
+      </g>
+      <text x="51" y="25" font-size="21" font-weight="600">Fictional journal</text>
+      <text x="51" y="51" font-size="15" fill="#BED1D9">Revision 1 → 2</text>
+      <text x="51" y="75" font-size="15" fill="#A6BFCC">Supersession + deletion</text>
+    </g>
+    <g transform="translate(505 307)">
+      <rect width="38" height="38" rx="10" fill="#214a51"/>
+      <g transform="translate(8 8)" fill="none" stroke="#43E4C0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="11" cy="4" rx="10" ry="4"/>
+        <path d="M1 4V19C1 24 21 24 21 19V4M1 11C1 16 21 16 21 11"/>
+      </g>
+      <text x="51" y="25" font-size="21" font-weight="700">MemoryStore</text>
+      <text x="51" y="51" font-size="15" fill="#c2dad9">SQLite FTS5 · explicit revisions</text>
+      <text x="51" y="75" font-size="15" fill="#a0c1c6">Scope + current record + source</text>
+    </g>
+    <g transform="translate(1039 307)">
+      <rect width="38" height="38" rx="10" fill="#23534b"/>
+      <path d="M10 19l7 6 12-15" fill="none" stroke="#B4F1E2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="51" y="25" font-size="21" font-weight="600">Current decision</text>
+      <text x="51" y="51" font-size="16" font-weight="600" fill="#B4F1E2">Thursday · rev. 2</text>
+      <text x="51" y="75" font-size="15" fill="#b2cfce">Source + content digest</text>
+    </g>
+
+    <!-- lane 2: simulated receipt -->
+    <rect x="76" y="423" width="320" height="116" rx="14" fill="#142B39" stroke="#34445a"/>
+    <rect x="486" y="423" width="444" height="116" rx="14" fill="url(#coreFill)" stroke="#426e72"/>
+    <rect x="1020" y="423" width="344" height="116" rx="14" fill="#143A3B" stroke="#41605f"/>
+    <path d="M413 481H466 M458 474l8 7-8 7" fill="none" stroke="#43E4C0" stroke-width="2" stroke-linecap="round"/>
+    <path d="M947 481H1000 M992 474l8 7-8 7" fill="none" stroke="#43E4C0" stroke-width="2" stroke-linecap="round"/>
+
+    <g transform="translate(95 441)">
+      <rect width="38" height="38" rx="10" fill="#263a50"/>
+      <g transform="translate(8 8)" fill="none" stroke="#a4bedc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 1L21 6.5V18L11 23 1 18V6.5ZM1 6.5l10 5.5 10-5.5M11 12V23"/>
+      </g>
+      <text x="51" y="25" font-size="21" font-weight="600">Fake operation</text>
+      <text x="51" y="51" font-size="15" fill="#BED1D9">Synthetic effect only</text>
+      <text x="51" y="75" font-size="15" fill="#A6BFCC">Lost confirmation fixture</text>
+    </g>
+    <g transform="translate(505 441)">
+      <rect width="38" height="38" rx="10" fill="#214a51"/>
+      <g transform="translate(8 8)" fill="none" stroke="#43E4C0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 1H19V23L15 20 11 23 7 20 3 23ZM7 7H15M7 11H15M7 15l3 3 6-6"/>
+      </g>
+      <text x="51" y="25" font-size="21" font-weight="700">ReceiptStore</text>
+      <text x="51" y="51" font-size="15" fill="#c2dad9">Scoped operation ID · atomic write</text>
+      <text x="51" y="75" font-size="15" fill="#a0c1c6">Deduplication + explicit reconciliation</text>
+    </g>
+    <g transform="translate(1039 441)">
+      <rect width="38" height="38" rx="10" fill="#23534b"/>
+      <g transform="translate(8 8)" stroke="#B4F1E2" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="10"/><path d="M6 11l4 4 7-8"/>
+      </g>
+      <text x="51" y="25" font-size="21" font-weight="600">Outcome receipt</text>
+      <text x="51" y="51" font-size="15" font-weight="600" fill="#F9D58C">unknown</text>
+      <text x="129" y="51" font-size="15" fill="#a3bac7">→</text>
+      <text x="152" y="51" font-size="15" font-weight="600" fill="#B4F1E2">confirmed</text>
+      <text x="51" y="75" font-size="15" fill="#b2cfce">Exactly one simulated effect</text>
+    </g>
+    <text x="77" y="563" font-size="15" font-weight="400" fill="#A6BFCC">The fake receiver and receipt share one SQLite database; this is not an external exactly-once guarantee.</text>
+
+    <!-- 02: separated, unshipped optional design -->
+    <rect x="48" y="607" width="1344" height="205" rx="20" fill="#0C1E2B" stroke="#7387a2" stroke-opacity=".78" stroke-width="1.3" stroke-dasharray="7 6"/>
+    <g transform="translate(76 628)">
+      <rect width="42" height="31" rx="9" fill="#2a3a50"/>
+      <text x="21" y="21" text-anchor="middle" fill="#bfcee5" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="700">02</text>
+      <text x="57" y="23" font-size="24" font-weight="700">Optional, manually configured design</text>
+    </g>
+    <g transform="translate(1110 627)">
+      <rect width="254" height="33" rx="16.5" fill="#253348" stroke="#566a89"/>
+      <text x="127" y="21.8" text-anchor="middle" fill="#c4d2e8" font-size="15" font-weight="600" letter-spacing=".6">NO LIVE ADAPTER</text>
+    </g>
+    <path d="M76 672H1364" stroke="#344258" stroke-width="1"/>
+    <g>
+      <rect x="76" y="689" width="263" height="92" rx="12" fill="#132C3A" stroke="#43536b"/>
+      <rect x="381" y="689" width="259" height="92" rx="12" fill="#132C3A" stroke="#43536b"/>
+      <rect x="682" y="689" width="355" height="92" rx="12" fill="#132C3A" stroke="#43536b"/>
+      <rect x="1079" y="689" width="285" height="92" rx="12" fill="#132C3A" stroke="#43536b"/>
+      <path d="M346 735H369M647 735H670M1044 735H1067" stroke="#869ab7" fill="none" stroke-width="1.7" stroke-dasharray="4 4" stroke-linecap="round"/>
+      <path d="M363 730l6 5-6 5 M664 730l6 5-6 5 M1061 730l6 5-6 5" stroke="#869ab7" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <g font-size="18" font-weight="600">
+        <text x="94" y="719">Private journal</text>
+        <text x="399" y="719">Approved copy</text>
+        <text x="700" y="719">Cloudflare indexes</text>
+        <text x="1097" y="719">Assistant lookup</text>
+      </g>
+      <g font-size="16" fill="#B2C9D0">
+        <text x="94" y="741">e.g. Google Sheets</text>
+        <text x="94" y="762">Source of truth</text>
+        <text x="399" y="741">Minimize + sanitize</text>
+        <text x="399" y="762">Separate permissions</text>
+        <text x="700" y="741">D1 / FTS5 · optional Vectorize</text>
+        <text x="700" y="762">Optional Workers AI embeddings</text>
+        <text x="1097" y="741">Verify with the source</text>
+        <text x="1097" y="762">Do not trust a stale index</text>
+      </g>
+    </g>
+    <g font-size="15" font-weight="500" fill="#A6BFCC">
+      <rect x="64" y="839" width="8" height="8" rx="2" fill="#70dfd0"/>
+      <text x="82" y="848">Implemented, local and synthetic</text>
+      <path d="M367 843H390" fill="none" stroke="#8396b2" stroke-dasharray="4 4" stroke-width="2"/>
+      <text x="401" y="848">Documented option, not connected</text>
+      <text x="1376" y="848" text-anchor="end">Independent project · no native Dot modification</text>
+    </g>
+  </g>
+</svg>

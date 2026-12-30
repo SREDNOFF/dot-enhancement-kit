@@ -25,3 +25,6 @@ tests/test_memory.py
 tests/test_receipts.py
 tests/test_release_check.py
 release-allowlist.txt
+docs/assets/hero.svg
+docs/assets/architecture.svg
+docs/assets/demo.svg

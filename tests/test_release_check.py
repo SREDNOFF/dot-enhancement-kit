@@ -108,6 +108,79 @@ class ReleaseCheckTests(unittest.TestCase):
                 with self.assertRaises(ReleaseCheckError):
                     validate_allowlist(pair)
 
+
+    def _svg(self, body):
+        return ('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" '
+                'viewBox="0 0 100 100" role="img" aria-labelledby="title description">'
+                '<title id="title">Synthetic art</title><desc id="description">Demo diagram</desc>'
+                + body + '</svg>')
+
+    def test_static_approved_svg_with_local_references(self):
+        svg = self._svg(
+            '<defs><linearGradient id="shade"><stop offset="0%" stop-color="#fff"/>'
+            '<stop offset="100%" stop-color="#000"/></linearGradient></defs>'
+            '<g><rect width="100" height="100" fill="url(#shade)"/>'
+            '<path d="M10 10 L80 80" stroke="url(#shade)"/>'
+            '<text x="10" y="20" font-weight="650" font-family="Arial, sans-serif">Demo</text></g>'
+        )
+        self.write("docs/assets/hero.svg", svg)
+        result = check_release(self.root, ["docs/assets/hero.svg"])
+        self.assertTrue(result["ok"], result)
+
+    def test_only_exact_svg_asset_paths_allowed(self):
+        for name in ("hero.svg", "docs/assets/other.svg", "docs/assets/Hero.svg",
+                     "docs/assets/nested/demo.svg"):
+            with self.subTest(name=name), self.assertRaises(ReleaseCheckError):
+                validate_allowlist([name])
+        self.assertEqual(validate_allowlist(["docs/assets/demo.svg"]), ("docs/assets/demo.svg",))
+
+    def test_svg_active_elements_and_attrs_fail(self):
+        for body in ('<script>sample</script>', '<foreignObject/>', '<image/>',
+                     '<style>text { fill: black; }</style>', '<use/>',
+                     '<animate/>', '<pattern/>', '<marker/>', '<clipPath/>', '<a/>', '<rect style="fill:black"/>',
+                     '<rect onload="sample"/>', '<rect href="#shape"/>'):
+            with self.subTest(body=body):
+                self.write("docs/assets/hero.svg", self._svg(body))
+                report = check_release(self.root, ["docs/assets/hero.svg"])
+                self.assertFalse(report["ok"])
+                self.assertNotIn("files", report)
+
+    def test_svg_references_fail_closed(self):
+        for body in ('<rect fill="url(#missing)"/>',
+                     '<rect fill="url(https://example.com/art.svg)"/>',
+                     '<rect stroke="url(data:image/svg+xml;base64,ZmFrZQ)"/>',
+                     '<defs><linearGradient id="paint"/></defs><rect clip-path="url(#paint)"/>',
+                     '<defs><linearGradient id="shade"><stop fill="url(#shade)"/>'
+                     '</linearGradient></defs><rect fill="url(#shade)"/>',
+                     '<rect id="duplicate"/><circle id="duplicate"/>',
+                     '<rect aria-labelledby="unknown"/>'):
+            with self.subTest(body=body):
+                self.write("docs/assets/architecture.svg", self._svg(body))
+                result = check_release(self.root, ["docs/assets/architecture.svg"])
+                self.assertFalse(result["ok"])
+                self.assertNotIn("files", result)
+
+    def test_svg_entities_directives_and_foreign_namespace_fail(self):
+        for svg in ('<!DOCTYPE svg>' + self._svg("<rect/>"),
+                    '<?xml version="1.0"?>' + self._svg("<rect/>"),
+                    self._svg('<text>Sample &amp; text</text>'),
+                    self._svg('<text><![CDATA[sample]]></text>'),
+                    self._svg('<rect xmlns:x="urn:fictional"/>'),
+                    self._svg('<rect xmlns="urn:fictional"/>')):
+            with self.subTest(svg=svg):
+                self.write("docs/assets/demo.svg", svg)
+                result = check_release(self.root, ["docs/assets/demo.svg"])
+                self.assertFalse(result["ok"])
+
+    def test_svg_wrong_dimensions_and_malformed_xml_fail(self):
+        for svg in ('<svg xmlns="http://www.w3.org/2000/svg"/>',
+                    self._svg('<g>'),
+                    self._svg('<g/>').replace('width="100"', 'width="999999999"')):
+            with self.subTest(svg=svg):
+                self.write("docs/assets/demo.svg", svg)
+                result = check_release(self.root, ["docs/assets/demo.svg"])
+                self.assertFalse(result["ok"])
+
     def test_suspicious_allowlisted_filename_is_not_published(self):
         name = "nobody" + "@" + "unlisted-demo" + ".com.txt"
         self.write(name)

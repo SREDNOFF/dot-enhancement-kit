@@ -11,11 +11,14 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import io
+import math
 from pathlib import Path, PurePosixPath
 import re
 import stat
 from typing import Iterable
 import unicodedata
+import xml.etree.ElementTree as ET
 
 MAX_FILE_BYTES = 2 * 1024 * 1024
 MAX_ALLOWLIST_BYTES = 128 * 1024
@@ -23,6 +26,54 @@ MAX_TOTAL_BYTES = 20 * 1024 * 1024
 MAX_FILES = 1000
 MAX_PATH_PARTS = 32
 MAX_PATH_CHARS = 512
+MAX_SVG_BYTES = 256 * 1024
+MAX_SVG_NODES = 2000
+MAX_SVG_DEPTH = 32
+_SVG_PATHS = frozenset({
+    "docs/assets/hero.svg", "docs/assets/architecture.svg", "docs/assets/demo.svg",
+})
+_SVG_NS = "http://www.w3.org/2000/svg"
+_SVG_TAG = "{" + _SVG_NS + "}"
+_SVG_DEFINITIONS = frozenset({"linearGradient", "radialGradient"})
+_SVG_ELEMENTS = _SVG_DEFINITIONS | frozenset({
+    "svg", "g", "rect", "circle", "ellipse", "line", "polyline", "polygon",
+    "path", "text", "tspan", "title", "desc", "defs", "stop",
+})
+_SVG_NUMERIC = frozenset({
+    "x", "y", "x1", "x2", "y1", "y2", "cx", "cy", "fx", "fy", "r", "rx", "ry",
+    "width", "height",
+    "font-size", "letter-spacing", "dx", "dy", "stroke-width", "stroke-miterlimit",
+    "offset", "opacity", "fill-opacity", "stroke-opacity", "stop-opacity",
+})
+_SVG_ENUMS = {
+    "role": {"img", "group", "presentation"},
+    "stroke-linecap": {"round", "butt", "square"},
+    "stroke-linejoin": {"round", "miter", "bevel"},
+    "fill-rule": {"nonzero", "evenodd"},
+    "clip-rule": {"nonzero", "evenodd"},
+    "text-anchor": {"start", "middle", "end"},
+    "dominant-baseline": {"auto", "alphabetic", "middle", "central", "hanging", "text-before-edge", "text-after-edge"},
+    "font-style": {"normal", "italic", "oblique"},
+    "gradientUnits": {"userSpaceOnUse", "objectBoundingBox"},
+}
+_SVG_PAINT_TARGETS = _SVG_DEFINITIONS
+_SVG_REFERENCE_TYPES = {
+    "fill": _SVG_PAINT_TARGETS, "stroke": _SVG_PAINT_TARGETS,
+}
+_SVG_ATTRS = (_SVG_NUMERIC | frozenset(_SVG_ENUMS) | frozenset(_SVG_REFERENCE_TYPES) |
+              frozenset({"id", "viewBox", "preserveAspectRatio", "d", "points", "stroke-dasharray",
+                         "font-family", "font-weight", "transform", "gradientTransform",
+                         "stop-color", "aria-label",
+                         "aria-labelledby", "aria-describedby"}))
+_SVG_ID = re.compile(r"[A-Za-z_][A-Za-z0-9_-]{0,80}\Z")
+_SVG_REF = re.compile(r"url\(#([A-Za-z_][A-Za-z0-9_-]{0,80})\)\Z")
+_SVG_NUMBER = r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
+_SVG_LENGTH = re.compile(_SVG_NUMBER + r"(?:px|%)?\Z")
+_SVG_TRANSFORM = re.compile(
+    r"(?:(?:translate|scale|rotate|matrix|skewX|skewY)\(\s*" + _SVG_NUMBER +
+    r"(?:[\s,]+" + _SVG_NUMBER + r")*\s*\)\s*)+\Z"
+)
+_SVG_URI = re.compile(r"(?i)(?:https?|ftp|file|data|javascript|vbscript|blob):|(?:^|[\s(])//")
 
 _TEXT_SUFFIXES = frozenset(
     {
@@ -85,7 +136,10 @@ def _validate_relpath(value: str) -> str:
     # databases, key stores, archives, executable binaries, or arbitrary media.
     if path.name.casefold().startswith(".env") and path.name != ".env.example":
         raise ReleaseCheckError("unsupported_file_type")
-    if path.name not in _TEXT_NAMES and path.suffix.casefold() not in _TEXT_SUFFIXES:
+    if (
+        value not in _SVG_PATHS and path.name not in _TEXT_NAMES
+        and path.suffix.casefold() not in _TEXT_SUFFIXES
+    ):
         raise ReleaseCheckError("unsupported_file_type")
     return value
 
@@ -147,6 +201,184 @@ def _scan_text(body: str) -> set[str]:
     if any(ord(char) < 32 and char not in "\r\n\t" for char in body):
         reasons.add("non_text_control_characters")
     return reasons
+
+
+def _svg_number(value: str) -> float | None:
+    if not _SVG_LENGTH.fullmatch(value):
+        return None
+    numeric = value[:-2] if value.endswith("px") else value.removesuffix("%")
+    try:
+        result = float(numeric)
+    except ValueError:
+        return None
+    return result if math.isfinite(result) and abs(result) <= 100000 else None
+
+
+def _svg_numbers(value: str) -> list[float] | None:
+    parts = re.split(r"[\s,]+", value.strip())
+    result: list[float] = []
+    for part in parts:
+        if not re.fullmatch(_SVG_NUMBER, part):
+            return None
+        parsed = _svg_number(part)
+        if parsed is None:
+            return None
+        result.append(parsed)
+    return result
+
+
+def _svg_color(value: str) -> bool:
+    # Only ordinary literal paints. No CSS functions, variables or resource URIs.
+    return bool(re.fullmatch(r"#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,24}", value))
+
+
+def _scan_svg(body: str) -> set[str]:
+    """Accept an intentionally small static SVG subset, never render/execute it."""
+    if len(body.encode("utf-8")) > MAX_SVG_BYTES:
+        return {"svg_too_large"}
+    # The art files deliberately do not need any entity references, processing
+    # instructions, DTD, or CDATA. Comments are inert and screened as text.
+    if ("&" in body or "<?" in body or re.search(r"<!\s*(?:DOCTYPE|ENTITY|\[)", body, flags=re.I)):
+        return {"unsafe_svg_xml"}
+    errors: set[str] = set()
+    ids: dict[str, str] = {}
+    refs: list[tuple[str, str]] = []
+    aria_refs: list[str] = []
+    stack: list[str] = []
+    count = 0
+
+    try:
+        iterator = ET.iterparse(io.StringIO(body), events=("start", "end", "start-ns"))
+        for event, elem in iterator:
+            if event == "start-ns":
+                if elem != ("", _SVG_NS):
+                    return {"unsafe_svg_namespace"}
+                continue
+            if event == "end":
+                stack.pop()
+                continue
+            count += 1
+            if count > MAX_SVG_NODES or len(stack) >= MAX_SVG_DEPTH:
+                return {"svg_complexity_limit"}
+            if not elem.tag.startswith(_SVG_TAG):
+                return {"unsafe_svg_namespace"}
+            tag = elem.tag[len(_SVG_TAG):]
+            parent = stack[-1] if stack else None
+            if tag not in _SVG_ELEMENTS:
+                return {"unsafe_svg_element"}
+            if (tag == "svg") != (parent is None):
+                return {"unsafe_svg_structure"}
+            if tag == "defs" and parent != "svg":
+                return {"unsafe_svg_structure"}
+            if tag in _SVG_DEFINITIONS and parent != "defs":
+                return {"unsafe_svg_structure"}
+            if tag == "stop" and parent not in {"linearGradient", "radialGradient"}:
+                return {"unsafe_svg_structure"}
+            if parent in {"linearGradient", "radialGradient"} and tag != "stop":
+                return {"unsafe_svg_structure"}
+            if parent == "defs" and tag not in _SVG_DEFINITIONS:
+                return {"unsafe_svg_structure"}
+            if tag == "tspan" and parent not in {"text", "tspan"}:
+                return {"unsafe_svg_structure"}
+            stack.append(tag)
+            if tag == "svg":
+                if "viewBox" not in elem.attrib or "width" not in elem.attrib or "height" not in elem.attrib:
+                    return {"unsafe_svg_structure"}
+                vb = _svg_numbers(elem.attrib["viewBox"])
+                width = _svg_number(elem.attrib["width"])
+                height = _svg_number(elem.attrib["height"])
+                if (vb is None or len(vb) != 4 or not 0 < vb[2] <= 4096 or not 0 < vb[3] <= 4096
+                        or width is None or height is None or not 0 < width <= 4096 or not 0 < height <= 4096
+                        or elem.attrib["width"].endswith("%") or elem.attrib["height"].endswith("%")):
+                    return {"unsafe_svg_dimensions"}
+
+            for attr, value in elem.attrib.items():
+                if attr not in _SVG_ATTRS or len(value) > 16000:
+                    return {"unsafe_svg_attribute"}
+                if _SVG_URI.search(value) or any(unicodedata.category(c).startswith("C") for c in value):
+                    return {"unsafe_svg_reference"}
+                if attr == "id":
+                    if not _SVG_ID.fullmatch(value) or value in ids:
+                        return {"unsafe_svg_identifier"}
+                    ids[value] = tag
+                    continue
+                if attr in _SVG_REFERENCE_TYPES:
+                    if match := _SVG_REF.fullmatch(value):
+                        # No references within definitions, eliminating
+                        # gradient inheritance and recursive dependencies.
+                        if "defs" in stack:
+                            return {"unsafe_svg_reference"}
+                        refs.append((attr, match.group(1)))
+                    elif _svg_color(value):
+                        pass
+                    else:
+                        return {"unsafe_svg_reference"}
+                    continue
+                if re.search(r"(?i)url\s*\(", value):
+                    return {"unsafe_svg_reference"}
+                if attr in _SVG_NUMERIC:
+                    if _svg_number(value) is None:
+                        return {"unsafe_svg_attribute"}
+                elif attr in _SVG_ENUMS:
+                    if value not in _SVG_ENUMS[attr]:
+                        return {"unsafe_svg_attribute"}
+                elif attr == "stop-color":
+                    if not _svg_color(value):
+                        return {"unsafe_svg_attribute"}
+                elif attr == "font-family":
+                    if not re.fullmatch(r"[A-Za-z0-9 ,_'\"-]{1,160}", value):
+                        return {"unsafe_svg_attribute"}
+                elif attr == "font-weight":
+                    if (value not in {"normal", "bold", "bolder", "lighter"}
+                            and not (re.fullmatch(r"[0-9]{1,4}", value) and 1 <= int(value) <= 1000)):
+                        return {"unsafe_svg_attribute"}
+                elif attr in {"transform", "gradientTransform"}:
+                    if not _SVG_TRANSFORM.fullmatch(value.strip()):
+                        return {"unsafe_svg_attribute"}
+                    numbers = re.findall(_SVG_NUMBER, value)
+                    if any(_svg_number(v) is None for v in numbers):
+                        return {"unsafe_svg_attribute"}
+                elif attr == "d":
+                    if not re.fullmatch(r"[MmLlHhVvCcSsQqTtAaZz0-9Ee.,+\-\s]+", value):
+                        return {"unsafe_svg_attribute"}
+                    if any(_svg_number(v) is None for v in re.findall(_SVG_NUMBER, value)):
+                        return {"unsafe_svg_attribute"}
+                elif attr in {"points", "viewBox", "stroke-dasharray"}:
+                    if not (attr == "stroke-dasharray" and value == "none") and _svg_numbers(value) is None:
+                        return {"unsafe_svg_attribute"}
+                elif attr == "preserveAspectRatio":
+                    if not re.fullmatch(r"(?:none|x(?:Min|Mid|Max)Y(?:Min|Mid|Max)(?: (?:meet|slice))?)", value):
+                        return {"unsafe_svg_attribute"}
+                elif attr in {"aria-labelledby", "aria-describedby"}:
+                    parts = value.split()
+                    if not parts or any(not _SVG_ID.fullmatch(p) for p in parts):
+                        return {"unsafe_svg_identifier"}
+                    aria_refs.extend(parts)
+                elif attr == "aria-label":
+                    if len(value) > 500:
+                        return {"unsafe_svg_attribute"}
+                else:
+                    # Keep validate-on-allow fail closed if the subset grows.
+                    return {"unsafe_svg_attribute"}
+    except (ET.ParseError, ValueError, UnicodeError):
+        return {"invalid_svg_xml"}
+    if count == 0:
+        return {"invalid_svg_xml"}
+    root = iterator.root
+    title = root.find(_SVG_TAG + "title")
+    desc = root.find(_SVG_TAG + "desc")
+    if (root.get("role") != "img" or title is None or desc is None
+            or not (title.text or "").strip() or not (desc.text or "").strip()
+            or len(title) or len(desc)
+            or not title.get("id") or not desc.get("id")
+            or set(root.get("aria-labelledby", "").split()) != {title.get("id"), desc.get("id")}):
+        errors.add("svg_accessibility_missing")
+    for attr, target in refs:
+        if ids.get(target) not in _SVG_REFERENCE_TYPES[attr]:
+            errors.add("unsafe_svg_reference")
+    if any(target not in ids for target in aria_refs):
+        errors.add("unsafe_svg_identifier")
+    return errors
 
 
 def check_release(root: Path, paths: Iterable[str]) -> dict:
@@ -226,6 +458,8 @@ def check_release(root: Path, paths: Iterable[str]) -> dict:
                 errors["unreadable_or_binary_file"] += 1
                 continue
             reasons = _scan_text(body) | _scan_text(path)
+            if path in _SVG_PATHS:
+                reasons |= _scan_svg(body)
             if reasons:
                 errors.update(reasons)
                 continue
@@ -245,7 +479,7 @@ def check_release(root: Path, paths: Iterable[str]) -> dict:
         "ok": True,
         "files": sorted(manifest, key=lambda x: x["path"]),
         "total_bytes": total_bytes,
-        "scope": "exact public text tree and selected hygiene indicators only",
+        "scope": "exact public text tree, selected hygiene indicators and designated static SVG subset only",
     }
 
 
